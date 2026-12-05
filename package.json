@@ -6,11 +6,11 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "deploy": "npm run test:types && npm run lint && devvit upload",
-    "dev": "devvit playtest",
-    "launch": "npm run deploy && devvit publish",
+    "deploy": "npm run test:types && npm run lint && node --dns-result-order=ipv4first ./node_modules/devvit/bin/devvit.js upload",
+    "dev": "node --dns-result-order=ipv4first ./node_modules/devvit/bin/devvit.js playtest",
+    "launch": "npm run deploy && node --dns-result-order=ipv4first ./node_modules/devvit/bin/devvit.js publish",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "login": "devvit login",
+    "login": "node --dns-result-order=ipv4first ./node_modules/devvit/bin/devvit.js login",
     "prettier": "prettier --write .",
     "test:types": "tsc --build",
     "test:unit": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test \"src/**/*.test.ts\""
